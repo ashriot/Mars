@@ -10,12 +10,17 @@ signal hero_clicked(hero_card)
 
 # --- UNIQUE UI Node References ---
 @onready var focus_bar: HBoxContainer = $Panel/FocusBar
+@onready var focus_value: Label = $Panel/FocusValue
 @onready var role_label: Label = $Panel/Role
 @onready var role_icon: TextureRect = $Panel/RoleIcon
 
 
 const PALETTE: UIPalette = preload("res://data/theme/ui_palette.tres")
 const ROLE_EDGE_WIDTH := 6
+const PIP_PITCH := 38.0
+const PIP_SCALE := 0.65
+## Card width shared by both pip rows, between their two numerals.
+const PIP_ROW_WIDTH := 300.0
 
 var _panel_style: StyleBoxFlat
 
@@ -85,6 +90,9 @@ func update_current_role():
 func update_focus_bar(animate: bool = true):
 	var pips = focus_bar.get_children()
 	var current_focus := (combatant as HeroCombatant).current_focus
+	focus_value.text = str(current_focus)
+	focus_value.visible = current_focus > 0
+	_layout_pips()
 
 	for i in pips.size():
 		var pip_node = pips[i]
@@ -138,5 +146,15 @@ func recolor():
 	highlight_panel.modulate = Color.WHITE
 
 
-func _guard_value_x(_guard: int) -> float:
-	return 0.0
+func _layout_guard(_guard: int) -> void:
+	guard_value.position.x = 0.0
+	_layout_pips()
+
+
+## Guard and focus share one row, so both shrink together only when it is full.
+func _layout_pips() -> void:
+	var hero := combatant as HeroCombatant
+	var count := maxi(hero.current_guard + hero.current_focus, 1)
+	var pip_scale := minf(PIP_SCALE, PIP_ROW_WIDTH / (count * PIP_PITCH))
+	guard_bar.scale = Vector2.ONE * pip_scale
+	focus_bar.scale = Vector2.ONE * pip_scale
