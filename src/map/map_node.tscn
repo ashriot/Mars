@@ -44,6 +44,11 @@ texture = ExtResource("2_sr7yi")
 [node name="IconSprite" type="Sprite2D" parent="HexSprite"]
 scale = Vector2(1.25, 1.25)
 
+[node name="Outline" type="Sprite2D" parent="."]
+visible = false
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_w16p8")
+
 [node name="Unaware" type="Sprite2D" parent="."]
 modulate = Color(0, 1, 0.73333335, 0.78431374)
 scale = Vector2(0.5, 0.5)

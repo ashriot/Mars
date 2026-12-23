@@ -23,6 +23,7 @@ var _encounter_resolution_started := false
 var _run_end_started := false
 var _dungeon_exit_emitted := false
 var _scan_outcome_handled := false
+var _ambush_node: MapNode
 
 func _ready():
 	var loader = loading_screen_scene.instantiate()
@@ -31,6 +32,7 @@ func _ready():
 	# 2. Connect Map Signals
 	dungeon_map.map_generation_progress.connect(loader.update_progress)
 	dungeon_map.interaction_requested.connect(_on_map_interaction_requested)
+	dungeon_map.ambush_requested.connect(_on_map_ambush_requested)
 
 	_handle_map_initialization_result(await dungeon_map.initialize_map())
 
@@ -91,6 +93,38 @@ func _on_map_interaction_requested(node: MapNode):
 			_finish_interaction(InteractionOutcome.COMPLETED)
 			return
 
+func _on_map_ambush_requested(node: MapNode) -> void:
+	dungeon_map.current_map_state = DungeonMap.MapState.LOCKED
+	var profile := RunManager.dungeon_profile
+	var template: Encounter = profile.pick_encounter(
+		RunManager.current_dungeon_tier, true,
+	) if profile != null else null
+	if template == null:
+		_report_interaction_error("No hunter encounter is available at %s" % node.grid_coords)
+		dungeon_map.resolve_arrival(node)
+		return
+	var hunters := template.duplicate() as Encounter
+	hunters.is_elite = true
+	hunters.is_boss = false
+	_ambush_node = node
+	_announce_ambush(node)
+	_start_encounter(hunters)
+
+
+func _announce_ambush(node: MapNode) -> void:
+	var ft: FloatingText = floating_text_scene.instantiate()
+	dungeon_map.add_child(ft)
+	ft.setup(node.global_position, "HUNTERS FOUND YOU", node.icon_elite, Color.ORANGE_RED)
+
+
+## The ambush interrupted a move, so the tile underneath still has to resolve.
+func _finish_ambush(node: MapNode) -> void:
+	_clear_transient_overlay()
+	dungeon_map.modify_alert(-DungeonMap.AMBUSH_ALERT_RELIEF)
+	RunManager.auto_save()
+	dungeon_map.resolve_arrival(node)
+
+
 func _finish_interaction(outcome: InteractionOutcome) -> void:
 	if _run_end_started:
 		return
@@ -147,6 +181,8 @@ func end_encounter(won: bool):
 		return
 	_encounter_resolution_started = true
 	var result := _result_for_battle_end(won)
+	var ambush_node := _ambush_node
+	_ambush_node = null
 	current_encounter = null
 
 	dungeon_map.visible = true
@@ -154,7 +190,10 @@ func end_encounter(won: bool):
 
 	if result == -1:
 		AudioManager.play_music("map_1", 1.0, false, true)
-		_finish_interaction(InteractionOutcome.COMPLETED)
+		if ambush_node != null:
+			_finish_ambush(ambush_node)
+		else:
+			_finish_interaction(InteractionOutcome.COMPLETED)
 	else:
 		_begin_run_end(result as RunManager.RunResult)
 	dungeon_map.refresh_team_status()

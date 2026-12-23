@@ -5,6 +5,7 @@ const SaveCodec = preload("res://src/map/dungeon_save_codec.gd")
 
 signal interaction_requested(node: MapNode)
 signal map_generation_progress(current, total)
+signal ambush_requested(node: MapNode)
 signal scan_performed
 signal scan_canceled
 
@@ -13,23 +14,26 @@ enum AlertState { SAFE, CAUTION, DANGER }
 
 const ALERT_LOW_THRESHOLD = 26
 const ALERT_MED_THRESHOLD = 75
+const ALERT_MAX := 100.0
+## Beating the hunters buys breathing room, not a clean slate.
+const AMBUSH_ALERT_RELIEF := 50.0
 const CONTROLLER_CANDIDATE_SWITCH_MARGIN := 0.05
 const RETICLE_CENTER_HOLD_SECONDS := 0.25
 const SCAN_REVEAL_LOCK_SECONDS := 0.25
 
 const NODE_DENSITY = {
-	"terminal": 2.0,
-	"combat": 3.0,
-	"elite": 0.5,
-	"reward_common": 1,
-	"reward_uncommon": 0.45,
-	"reward_rare": 0.15,
-	"reward_epic": 0.05,
-	"event": 1.25
+	"terminal": 3.5,
+	"combat": 7.8,
+	"elite": 1.0,
+	"reward_common": 2.6,
+	"reward_uncommon": 1.0,
+	"reward_rare": 0.4,
+	"reward_epic": 0.13,
+	"event": 2.6
 }
 
 # Base Costs
-const COST_MOVE_BASE = 2.0
+const COST_MOVE_BASE = 3.0
 const PENALTY_NORMAL_MOVE = 2.0
 const PENALTY_ELITE_MOVE = 4.0
 const PENALTY_BOSS_MOVE = 2.0
@@ -53,8 +57,8 @@ const PENALTY_BOSS_MOVE = 2.0
 
 # --- Configuration ---
 @export_group("Map Dimensions")
-@export var map_length: int = 20
-@export var map_height: int = 15
+@export var map_length: int = 13
+@export var map_height: int = 9
 
 # --- Game Rules ---
 @export_group("Map Rules")
@@ -1274,10 +1278,30 @@ func _move_player_to(target_node: MapNode, is_start: bool = false):
 
 	_animate_cursor_slide(target_node.position)
 
-	if target_node.state != MapNode.NodeState.COMPLETED:
-		interaction_requested.emit(target_node)
+	if is_ambush_due(target_node):
+		ambush_requested.emit(target_node)
 	else:
-		current_map_state = MapState.PLAYING
+		resolve_arrival(target_node)
+
+
+## Hunters strike once Alert is full, unless the tile is a way out or already a
+## fight: the exits stay a real escape, and two battles never stack on one move.
+func is_ambush_due(node: MapNode) -> bool:
+	if current_alert < ALERT_MAX:
+		return false
+	if node.type in [MapNode.NodeType.ENTRANCE, MapNode.NodeType.EXIT]:
+		return false
+	return node.state == MapNode.NodeState.COMPLETED or node.type not in [
+		MapNode.NodeType.COMBAT, MapNode.NodeType.ELITE, MapNode.NodeType.BOSS,
+	]
+
+
+func resolve_arrival(node: MapNode) -> void:
+	if node.state != MapNode.NodeState.COMPLETED:
+		interaction_requested.emit(node)
+	else:
+		unlock_input()
+
 
 func _animate_cursor_slide(target_pos: Vector2):
 	if cursor_move_tween: cursor_move_tween.kill()
@@ -1303,7 +1327,7 @@ func _calculate_alert_gain():
 	current_move_cost = total_cost + threat_penalty
 
 func modify_alert(amount: float):
-	current_alert = clamp(current_alert + amount, 0.0, 100.0)
+	current_alert = clamp(current_alert + amount, 0.0, ALERT_MAX)
 	_update_alert_visuals()
 
 func _update_alert_visuals():
@@ -1318,7 +1342,11 @@ func _update_alert_visuals():
 	if current_alert >= ALERT_MED_THRESHOLD:
 		current_state = AlertState.DANGER
 		target_color = Color(1.437, 0.234, 0.0, 1.0) # HDR Red
-		prefix_text = "WARNING!" if current_alert < 100 else "DANGER!!"
+		prefix_text = "WARNING!"
+		if current_alert >= ALERT_MAX:
+			prefix_text = "HUNTED!"
+		elif current_alert + current_move_cost >= ALERT_MAX:
+			prefix_text = "HUNTERS CLOSE!"
 		new_vision_range = 0
 	elif current_alert >= ALERT_LOW_THRESHOLD:
 		current_state = AlertState.CAUTION
