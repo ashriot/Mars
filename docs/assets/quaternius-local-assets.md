@@ -49,6 +49,10 @@ glTF/Walls/BottomMetal_Straight.gltf
 glTF/Walls/BottomMetal_Straight.bin
 glTF/Platforms/Platform_Metal.gltf
 glTF/Platforms/Platform_Metal.bin
+glTF/Platforms/Door_Frame_A.gltf
+glTF/Platforms/Door_Frame_A.bin
+glTF/Platforms/Door_Metal.gltf
+glTF/Platforms/Door_Metal.bin
 glTF/Columns/Column_Astra.gltf
 glTF/Columns/Column_Astra.bin
 glTF/Props/Prop_Light_Wide.gltf
@@ -62,6 +66,7 @@ glTF/Props/Prop_Cable_1.bin
 Install these MegaKit textures into the same industrial directory:
 
 ```text
+Textures/T_Decals.png
 Textures/T_Trim_01_BaseColor_Red.png
 Textures/T_Trim_01_Normal.png
 Textures/T_Trim_01_ORM.png
@@ -90,9 +95,17 @@ quaternius_local/
     T_Enemies_Normal.png
     T_Enemies_ORM.png
   environment/industrial/
-    eight selected .gltf/.bin module pairs
-    ten selected T_Trim_* textures
+    ten selected .gltf/.bin module pairs
+    T_Decals.png and ten selected T_Trim_* textures
 ```
+
+## Checkouts without the kits
+
+Git never carries these files, so fresh clones, worktrees, and cloud sessions
+render tracked fallback geometry instead: a primitive-built eye drone and a
+panelled room. Seeing the fallback means the installer has not been run in that
+checkout, not that the loader is broken. After installing, open the project in
+the editor once so Godot imports the models.
 
 ## Verification and recovery
 

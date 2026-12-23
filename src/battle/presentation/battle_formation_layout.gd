@@ -3,9 +3,9 @@ class_name BattleFormationLayout
 
 enum Layout { W, M }
 
-const W_BACK_LEFT := Vector3(-5.00, 0.0, -0.21)
+const W_BACK_LEFT := Vector3(-4.30, 0.0, -0.21)
 const W_BACK_CENTER := Vector3(0.0, 0.0, -0.61)
-const W_BACK_RIGHT := Vector3(5.00, 0.0, -0.21)
+const W_BACK_RIGHT := Vector3(4.30, 0.0, -0.21)
 const W_FRONT_LEFT := Vector3(-1.44, 0.0, 3.80)
 const W_FRONT_RIGHT := Vector3(1.44, 0.0, 3.80)
 

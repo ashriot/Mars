@@ -20,6 +20,10 @@ readonly MEGAKIT_MODELS=(
   "glTF/Walls/BottomMetal_Straight.bin"
   "glTF/Platforms/Platform_Metal.gltf"
   "glTF/Platforms/Platform_Metal.bin"
+  "glTF/Platforms/Door_Frame_A.gltf"
+  "glTF/Platforms/Door_Frame_A.bin"
+  "glTF/Platforms/Door_Metal.gltf"
+  "glTF/Platforms/Door_Metal.bin"
   "glTF/Columns/Column_Astra.gltf"
   "glTF/Columns/Column_Astra.bin"
   "glTF/Props/Prop_Light_Wide.gltf"
@@ -30,6 +34,7 @@ readonly MEGAKIT_MODELS=(
   "glTF/Props/Prop_Cable_1.bin"
 )
 readonly MEGAKIT_TEXTURES=(
+  "Textures/T_Decals.png"
   "Textures/T_Trim_01_BaseColor_Red.png"
   "Textures/T_Trim_01_Normal.png"
   "Textures/T_Trim_01_ORM.png"

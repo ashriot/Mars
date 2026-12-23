@@ -14,14 +14,21 @@ situation, and screenshots itself:
 extends SceneTree
 
 func _init() -> void:
+	await process_frame              # autoloads do not exist before this
+	var overlay := CanvasLayer.new() # GameManager hosts battles on layer 4
+	overlay.layer = 4
+	root.add_child(overlay)
 	var lab: Node = load("res://src/dev/endgame_battle_lab.tscn").instantiate()
-	root.add_child(lab)
+	overlay.add_child(lab)
 	for i in 90:
 		await process_frame          # let it render and settle
 	# ...stage here: apply a condition, trigger an ability, force a guard break...
 	for i in 20:
 		await process_frame
-	root.get_texture().get_image().save_png("/tmp/probe_shot.png")
+	var image := root.get_texture().get_image()
+	image.convert(Image.FORMAT_RGBA8)
+	image.linear_to_srgb()           # hdr_2d reads back linear; see below
+	image.save_png("/tmp/probe_shot.png")
 	quit()
 ```
 
@@ -39,11 +46,17 @@ screen capture, no permissions prompt, works with the window behind others.
 An equivalent form is a temporary scene whose root script counts frames in
 `_process` and captures via `get_viewport().get_texture().get_image()`; use
 whichever stages the situation more easily. On a machine with no display, a
-virtual display (e.g. `xvfb-run` with a GL driver) renders real frames where
-`--headless` cannot.
+virtual display (`xvfb-run` plus Mesa's software Vulkan driver,
+`mesa-vulkan-drivers`) renders real frames where `--headless` cannot.
 
 ## Gotchas that cost real time
 
+- **Convert linear to sRGB before saving.** `viewport/hdr_2d` is on, so the
+  Mobile framebuffer reads back linear and a raw `save_png` looks far darker
+  and more saturated than the screen. Check that a known UI colour matches
+  before judging any lighting.
+- **Probe on the Mobile renderer.** Do not pass `--rendering-driver opengl3`:
+  Compatibility lights the same scene much brighter than the shipped renderer.
 - **The probe must live inside the project** — `res://` can't see outside it.
   Create it at the repo root (an underscore prefix like `_probe.gd` keeps it
   obviously disposable), run it, then delete it *and its `.uid` sidecar*.

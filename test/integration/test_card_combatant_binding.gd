@@ -438,9 +438,9 @@ func test_failed_later_enemy_view_rolls_back_only_exact_spawn_roots() -> void:
 
 func test_spawn_encounter_places_five_enemy_view_roots_in_w_layout() -> void:
 	await _assert_world_spawn(BattleFormationLayout.Layout.W, [
-		Vector3(-5.00, 0.0, -0.21),
+		Vector3(-4.30, 0.0, -0.21),
 		Vector3(0.0, 0.0, -0.61),
-		Vector3(5.00, 0.0, -0.21),
+		Vector3(4.30, 0.0, -0.21),
 		Vector3(-1.44, 0.0, 3.80),
 		Vector3(1.44, 0.0, 3.80),
 	])

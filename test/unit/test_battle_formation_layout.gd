@@ -13,20 +13,20 @@ func test_w_uses_authored_slots_for_every_supported_count() -> void:
 		1: [Vector3(0.0, 0.0, -0.61)],
 		2: [Vector3(-1.44, 0.0, 3.80), Vector3(1.44, 0.0, 3.80)],
 		3: [
-			Vector3(-5.00, 0.0, -0.21),
+			Vector3(-4.30, 0.0, -0.21),
 			Vector3(0.0, 0.0, -0.61),
-			Vector3(5.00, 0.0, -0.21),
+			Vector3(4.30, 0.0, -0.21),
 		],
 		4: [
-			Vector3(-5.00, 0.0, -0.21),
-			Vector3(5.00, 0.0, -0.21),
+			Vector3(-4.30, 0.0, -0.21),
+			Vector3(4.30, 0.0, -0.21),
 			Vector3(-1.44, 0.0, 3.80),
 			Vector3(1.44, 0.0, 3.80),
 		],
 		5: [
-			Vector3(-5.00, 0.0, -0.21),
+			Vector3(-4.30, 0.0, -0.21),
 			Vector3(0.0, 0.0, -0.61),
-			Vector3(5.00, 0.0, -0.21),
+			Vector3(4.30, 0.0, -0.21),
 			Vector3(-1.44, 0.0, 3.80),
 			Vector3(1.44, 0.0, 3.80),
 		],
@@ -123,3 +123,21 @@ func test_boss_reserves_unchanged_center_and_outer_ally_transforms() -> void:
 		"left_ally": left_transform,
 		"right_ally": right_transform,
 	})
+
+
+func test_ordinary_slots_stay_clear_of_the_near_bay_pillars() -> void:
+	# From the battle camera, a drone's outer edge must project inside the near
+	# pillar pair's inner edge or the pillar slices the enemy in half.
+	var camera_z := 9.5
+	var pillar_front_z := 1.025
+	var pillar_edge := 5.225 / (camera_z - pillar_front_z)
+	var drone_radius := 0.8
+	for layout: BattleFormationLayout.Layout in [
+		BattleFormationLayout.Layout.W, BattleFormationLayout.Layout.M,
+	]:
+		for count: int in range(1, 6):
+			for slot: Transform3D in BattleFormationLayout.ordinary_transforms(count, layout):
+				if slot.origin.z > pillar_front_z:
+					continue # In front of the pillars, so nothing can occlude it.
+				var outer := (absf(slot.origin.x) + drone_radius) / (camera_z - slot.origin.z)
+				assert_lt(outer, pillar_edge)
