@@ -234,3 +234,38 @@ func test_selected_target_pulse_fades_from_transparent_to_at_most_half_opacity()
 	assert_eq(card.target_pulse.modulate.a, 0.0)
 	await get_tree().create_timer(0.4).timeout
 	assert_lte(card.target_pulse.modulate.a, 0.5)
+
+
+func test_hero_focus_shows_its_value_and_full_rows_never_overlap() -> void:
+	var hero := _cards()[0] as HeroCard
+	var model := hero.combatant as HeroCombatant
+	for counts: Vector2i in [Vector2i(3, 5), Vector2i(10, 10)]:
+		model.current_guard = counts.x
+		model.current_focus = counts.y
+		hero.update_guard_bar(false)
+		hero.update_focus_bar(false)
+		assert_true(hero.focus_value.visible)
+		assert_eq(hero.focus_value.text, str(counts.y))
+		await get_tree().process_frame
+		var guard_end := _last_visible_pip_end(hero.guard_bar)
+		assert_lt(guard_end, _first_visible_pip_start(hero.focus_bar))
+
+	model.current_focus = 0
+	hero.update_focus_bar(false)
+	assert_false(hero.focus_value.visible, "an empty count hides, matching guard")
+
+
+func _last_visible_pip_end(row: HBoxContainer) -> float:
+	var end := -INF
+	for pip: Control in row.get_children():
+		if pip.visible:
+			end = maxf(end, (pip.get_global_transform() * pip.size).x)
+	return end
+
+
+func _first_visible_pip_start(row: HBoxContainer) -> float:
+	var start := INF
+	for pip: Control in row.get_children():
+		if pip.visible:
+			start = minf(start, pip.global_position.x)
+	return start
