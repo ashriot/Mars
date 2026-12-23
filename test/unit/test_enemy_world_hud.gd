@@ -64,8 +64,11 @@ func test_compact_stack_authors_layered_hp_and_overlapping_guard() -> void:
 	assert_eq(hp_region.position, Vector2.ZERO)
 	assert_eq(hp_region.size, HP_SIZE)
 	assert_eq(hp_region.mouse_filter, Control.MOUSE_FILTER_PASS)
-	assert_eq(feedback.get_rect(), Rect2(Vector2.ZERO, HP_SIZE))
-	assert_eq(actual.get_rect(), Rect2(Vector2.ZERO, HP_SIZE))
+	var tag := hud.get_node("%QueueTag") as Label
+	assert_eq(tag.text, ActorQueue.enemy_abbreviation(hud.combatant.actor_name))
+	assert_eq(feedback.get_rect(), actual.get_rect())
+	assert_false(tag.get_rect().intersects(actual.get_rect()), "the tag must not hide HP")
+	assert_eq(actual.get_rect().end, HP_SIZE)
 	assert_eq(feedback.mouse_filter, Control.MOUSE_FILTER_IGNORE)
 	assert_eq(actual.mouse_filter, Control.MOUSE_FILTER_IGNORE)
 	assert_false(feedback.show_percentage)

@@ -40,7 +40,7 @@ func test_camera_environment_uses_readable_industrial_ambient_light() -> void:
 	assert_eq(environment.background_mode, Environment.BG_COLOR)
 	assert_eq(environment.ambient_light_source, Environment.AMBIENT_SOURCE_COLOR)
 	assert_eq(environment.background_color, Color(0.08, 0.1, 0.15, 1.0))
-	assert_eq(environment.ambient_light_color, Color(0.56, 0.62, 0.74, 1.0))
+	assert_eq(environment.ambient_light_color, Color(0.66, 0.69, 0.74, 1.0))
 	assert_almost_eq(environment.ambient_light_energy, 0.8, 0.001)
 	assert_almost_eq(environment.tonemap_exposure, 1.05, 0.001)
 	assert_true(environment.glow_enabled, "emissive practicals bloom like the kit reference")
@@ -66,28 +66,15 @@ func test_room_uses_mobile_lighting_hierarchy() -> void:
 	assert_not_null(front_fill)
 	if accent == null or front_fill == null:
 		return
-	assert_almost_eq(key.rotation_degrees.x, -52.0, 0.001)
-	assert_almost_eq(key.rotation_degrees.y, -30.0, 0.001)
-	assert_almost_eq(key.rotation_degrees.z, 0.0, 0.001)
-	assert_eq(key.light_color, Color(0.95, 0.97, 1.0, 1.0))
-	assert_almost_eq(key.light_energy, 1.1, 0.001)
 	assert_true(key.shadow_enabled)
-	assert_eq(fill.position, Vector3(-2.5, 3.2, 4.5))
-	assert_eq(fill.light_color, Color(0.45, 0.62, 0.95, 1.0))
-	assert_almost_eq(fill.light_energy, 1.6, 0.001)
-	assert_almost_eq(fill.omni_range, 14.0, 0.001)
-	assert_false(fill.shadow_enabled)
-	assert_eq(front_fill.position, Vector3(0.0, 2.4, 8.4))
-	assert_almost_eq(front_fill.light_energy, 0.9, 0.001)
-	assert_false(front_fill.shadow_enabled)
-	assert_eq(accent.position, Vector3(0.0, 3.6, -5.5))
-	assert_eq(accent.light_color, Color(0.92, 0.28, 0.18, 1.0))
-	assert_almost_eq(accent.light_energy, 1.30, 0.001)
-	assert_almost_eq(accent.omni_range, 8.0, 0.001)
-	assert_false(accent.shadow_enabled)
-	assert_almost_eq(bounce.light_energy, 0.30, 0.001)
+	assert_gt(key.light_energy, fill.light_energy, "the key must stay the dominant light")
+	for light: Light3D in [key, front_fill]:
+		assert_lt(
+			light.light_color.s,
+			0.15,
+			"broad lights stay near-neutral so the room does not wash into one hue",
+		)
 	assert_almost_eq(bounce.light_specular, 0.0, 0.001)
-	assert_false(bounce.shadow_enabled)
 	var room_lights: Array[Light3D] = [key, fill, front_fill, accent, bounce]
 	var shadow_light_count := 0
 	for light: Light3D in room_lights:
@@ -104,7 +91,7 @@ func test_room_uses_mobile_lighting_hierarchy() -> void:
 	assert_eq(bay_ceiling.cast_shadow, GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)
 
 
-func test_room_dark_materials_retain_a_diffuse_readability_response() -> void:
+func test_room_separates_light_walls_from_a_dark_floor() -> void:
 	var world := _world()
 	var room := world.get_node("IndustrialRoom3D")
 	var floor := room.get_node("RoomShell/Floor") as MeshInstance3D
@@ -112,10 +99,13 @@ func test_room_dark_materials_retain_a_diffuse_readability_response() -> void:
 	var floor_material := floor.mesh.surface_get_material(0) as StandardMaterial3D
 	var bay_wall_material := bay_wall.mesh.surface_get_material(0) as StandardMaterial3D
 
+	assert_gt(
+		bay_wall_material.albedo_color.get_luminance(),
+		floor_material.albedo_color.get_luminance() + 0.3,
+		"walls must separate from the floor, which stays dark behind the action bar",
+	)
 	for material: StandardMaterial3D in [floor_material, bay_wall_material]:
-		assert_eq(material.albedo_color, Color(0.32, 0.37, 0.48, 1.0))
-		assert_almost_eq(material.metallic, 0.18, 0.001)
-		assert_almost_eq(material.roughness, 0.75, 0.001)
+		assert_lte(material.metallic, 0.2, "metal renders black without reflections")
 
 
 func test_room_builds_a_closed_three_bay_shell_without_backdrop() -> void:

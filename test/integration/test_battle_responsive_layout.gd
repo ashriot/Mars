@@ -76,11 +76,19 @@ func test_hero_cards_begin_below_the_projected_enemy_stage() -> void:
 		700.0,
 		"hero cards must leave the central projected-enemy stage unobscured",
 	)
-	assert_lte(
-		heroes.get_global_rect().end.y,
-		action_bar.get_global_rect().position.y,
-		"hero cards must clear the action bar below them",
-	)
+	for control: Control in [
+		action_bar.passive_panel, action_bar.shift_action_panel, action_bar.bottom_row,
+	]:
+		# Hidden rows are mid-slide, so compare against their on-screen home.
+		var home := action_bar.global_position + (
+			action_bar.bottom_row_on_screen_pos
+			if control == action_bar.bottom_row
+			else action_bar.top_row_on_screen_pos + control.position
+		)
+		assert_false(
+			heroes.get_global_rect().intersects(Rect2(home, control.size)),
+			"hero cards must not cover %s" % control.name,
+		)
 
 
 func test_packed_action_bar_uses_ordered_top_and_bottom_containers() -> void:

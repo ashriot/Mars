@@ -136,6 +136,34 @@ func test_target_states_outline_the_drone_model() -> void:
 		assert_null(material.next_pass, "clearing the target state must remove the outline")
 
 
+func test_missing_model_falls_back_to_a_recognisable_drone() -> void:
+	var fixture := _drone_view(_world())
+	fixture.presentation.model_loader.local_resource_path = MISSING_MODEL_PATH
+	assert_true(fixture.presentation.setup_view(_enemy()))
+	var placeholder: Node3D = fixture.presentation.model_loader.placeholder
+
+	assert_true(placeholder.is_visible_in_tree())
+	var eye := placeholder.get_node("Eye") as MeshInstance3D
+	var eye_direction := placeholder.global_transform.basis * eye.position
+	assert_gt(eye_direction.z, 0.0, "the fallback eye must face the party")
+	fixture.presentation.set_target_presentation(CombatantPresentation.TargetState.SELECTED)
+	for part: MeshInstance3D in placeholder.find_children("*", "MeshInstance3D", true, false):
+		var material := part.mesh.surface_get_material(0) as BaseMaterial3D
+		assert_not_null(material.next_pass, "%s must join the target outline" % part.name)
+
+
+func test_targeting_never_recolours_the_health_alarm() -> void:
+	var fixture := _bound_drone(_world(), _enemy())
+	var hud: EnemyWorldHUD = fixture.presentation.hud
+	for state: CombatantPresentation.TargetState in [
+		CombatantPresentation.TargetState.AVAILABLE,
+		CombatantPresentation.TargetState.SELECTED,
+		CombatantPresentation.TargetState.NORMAL,
+	]:
+		fixture.presentation.set_target_presentation(state)
+		assert_eq(hud.compact_stack.modulate, Color.WHITE)
+
+
 func test_binding_loops_idle_without_changing_transient_animation_loop_modes() -> void:
 	var fixture := _bound_animated_drone(_world(), _enemy())
 	var player: AnimationPlayer = fixture.presentation.animation_player

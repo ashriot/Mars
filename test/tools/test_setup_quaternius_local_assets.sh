@@ -26,9 +26,10 @@ done < <("$REPO_ROOT/tools/setup_quaternius_local_assets.sh" --print-megakit-man
 "$REPO_ROOT/tools/setup_quaternius_local_assets.sh" \
   "$ESSENTIALS_ROOT" "$MEGAKIT_ROOT" "$DEST_ROOT"
 
-test "$(find "$DEST_ROOT" -type f | wc -l | tr -d ' ')" = "33"
+test "$(find "$DEST_ROOT" -type f | wc -l | tr -d ' ')" = "38"
 test -f "$DEST_ROOT/enemies/eye_drone/Enemy_EyeDrone.gltf"
 test -f "$DEST_ROOT/environment/industrial/Prop_Cable_1.gltf"
+test -f "$DEST_ROOT/environment/industrial/Door_Metal.gltf"
 test -f "$DEST_ROOT/LICENSE_SCI_FI_ESSENTIALS.txt"
 test -f "$DEST_ROOT/LICENSE_MODULAR_SCI_FI_MEGAKIT.txt"
 test ! -e "$DEST_ROOT/Preview_1.png"

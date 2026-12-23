@@ -95,11 +95,11 @@ func test_hero_and_enemy_share_normal_available_and_selected_target_states() -> 
 		assert_null(card._target_pulse_tween)
 
 
-func test_idle_hero_base_panel_is_borderless_but_target_outline_remains() -> void:
+func test_idle_hero_base_panel_shows_only_a_role_edge_until_targeted() -> void:
 	var hero := _cards()[0] as HeroCard
 	var base_style := hero.panel.get_theme_stylebox(&"panel") as StyleBoxFlat
 	assert_not_null(base_style)
-	assert_eq(base_style.border_width_left, 0)
+	assert_eq(base_style.border_width_left, HeroCard.ROLE_EDGE_WIDTH)
 	assert_eq(base_style.border_width_top, 0)
 	assert_eq(base_style.border_width_right, 0)
 	assert_eq(base_style.border_width_bottom, 0)

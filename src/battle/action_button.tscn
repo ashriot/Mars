@@ -6,6 +6,9 @@
 [ext_resource type="Texture2D" uid="uid://8q1o0oaginc0" path="res://assets/graphics/icons/textures/bolt_sm.png" id="4_83fjm"]
 [ext_resource type="FontVariation" uid="uid://da34kbi1ndel7" path="res://data/theme/fonts/oxanium.tres" id="4_lgg24"]
 [ext_resource type="Script" uid="uid://b684sdqsvpn3p" path="res://src/battle/dynamic_glyph.gd" id="6_lyfxd"]
+[ext_resource type="StyleBox" path="res://data/theme/styleboxes/battle_panel.tres" id="bp"]
+[ext_resource type="StyleBox" path="res://data/theme/styleboxes/battle_panel_hover.tres" id="bph"]
+[ext_resource type="StyleBox" path="res://data/theme/styleboxes/battle_panel_disabled.tres" id="bpd"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mvr6q"]
 bg_color = Color(1, 1, 1, 1)
@@ -49,19 +52,28 @@ grow_horizontal = 2
 grow_vertical = 0
 mouse_filter = 1
 theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = ExtResource("bp")
+theme_override_styles/hover = ExtResource("bph")
+theme_override_styles/pressed = ExtResource("bph")
+theme_override_styles/disabled = ExtResource("bpd")
 
 [node name="Mask" type="Panel" parent="." unique_id=1813624578]
 clip_children = 1
-custom_minimum_size = Vector2(70, 70)
+custom_minimum_size = Vector2(54, 54)
 layout_mode = 1
-anchors_preset = 2
+anchors_preset = -1
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_top = -70.0
-offset_right = 70.0
+offset_top = -62.0
+offset_right = 62.0
 grow_vertical = 0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_mvr6q")
+anchor_left = 0.0
+anchor_right = 0.0
+offset_left = 8.0
+offset_bottom = -8.0
+self_modulate = Color(1, 1, 1, 1)
 
 [node name="Icon" type="TextureRect" parent="Mask" unique_id=1764508100]
 layout_mode = 1
@@ -80,24 +92,27 @@ expand_mode = 1
 
 [node name="Title" type="Label" parent="." unique_id=1352330137]
 layout_mode = 1
-anchors_preset = 12
+anchors_preset = -1
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -31.0
-offset_right = -10.0
-offset_bottom = -3.0
+offset_top = -62.0
+offset_right = -8.0
+offset_bottom = -34.0
 grow_horizontal = 2
 grow_vertical = 0
-theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_color = Color(0.94, 0.96, 0.98, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/shadow_offset_x = 0
 theme_override_constants/shadow_offset_y = 0
-theme_override_constants/outline_size = 20
+theme_override_constants/outline_size = 0
 theme_override_fonts/font = ExtResource("4_lgg24")
 theme_override_font_sizes/font_size = 24
 text = "Action Name"
-horizontal_alignment = 2
+horizontal_alignment = 0
+anchor_left = 0.0
+offset_left = 74.0
+clip_text = true
 
 [node name="Highlight" type="Panel" parent="." unique_id=456776420]
 visible = false
@@ -116,18 +131,21 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_pk42m")
 
 [node name="FocusPips" type="HBoxContainer" parent="." unique_id=558257687]
 layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -198.0
-offset_top = 42.0
-offset_right = -6.0
-offset_bottom = 74.0
+anchors_preset = -1
+anchor_left = 0.0
+anchor_right = 0.0
+offset_left = 70.0
+offset_top = 66.0
+offset_right = 262.0
+offset_bottom = 98.0
 grow_horizontal = 0
 mouse_filter = 2
 theme_override_constants/separation = 0
-alignment = 2
+alignment = 0
 metadata/_edit_group_ = true
+anchor_top = 0.0
+anchor_bottom = 0.0
+scale = Vector2(0.8, 0.8)
 
 [node name="Bolt" type="TextureRect" parent="FocusPips" unique_id=432517064]
 custom_minimum_size = Vector2(32, 32)

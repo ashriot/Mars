@@ -95,12 +95,8 @@ func setup(
 	label.text = action.action_name
 	icon.texture = action.icon
 	update_cost(user_focus)
-	button.modulate = color
+	# Role colour identifies the icon only; names and costs stay neutral.
 	icon.modulate = color
-	label.modulate = color
-	focus_pips.modulate = color
-	highlight_panel.modulate = color
-	dynamic_glyph.modulate = color
 	_refresh_disabled_presentation()
 	highlight_panel.hide()
 
@@ -136,3 +132,7 @@ func _apply_disabled_state() -> void:
 func _refresh_disabled_presentation() -> void:
 	if dynamic_glyph:
 		dynamic_glyph.modulate.a = 0.33 if disabled else 1.0
+	if label:
+		label.modulate.a = 0.45 if disabled else 1.0
+	if icon:
+		icon.modulate.a = 0.45 if disabled else 1.0

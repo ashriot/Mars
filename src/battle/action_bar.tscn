@@ -2,12 +2,14 @@
 
 [ext_resource type="Script" uid="uid://oximix62bbtr" path="res://src/battle/action_bar.gd" id="1_f8q7d"]
 [ext_resource type="PackedScene" uid="uid://d0wglriavtij" path="res://src/battle/action_button.tscn" id="2_664ah"]
-[ext_resource type="StyleBox" uid="uid://3o7lhriwwhfs" path="res://data/theme/styleboxes/shift_panel.tres" id="3_0s03y"]
 [ext_resource type="Texture2D" uid="uid://dldmpu0c4mvsl" path="res://assets/graphics/icons/skills/empty-chessboard.png" id="4_g6dho"]
 [ext_resource type="Script" uid="uid://m4vn3jl6sqd6" path="res://src/core/rich_tooltip.gd" id="4_txve6"]
 [ext_resource type="FontVariation" uid="uid://cnjisphqjicqu" path="res://data/theme/fonts/oxanium_bold.tres" id="5_d4ff0"]
 [ext_resource type="FontVariation" uid="uid://da34kbi1ndel7" path="res://data/theme/fonts/oxanium.tres" id="7_anymx"]
 [ext_resource type="Script" uid="uid://b684sdqsvpn3p" path="res://src/battle/dynamic_glyph.gd" id="8_anymx"]
+[ext_resource type="StyleBox" path="res://data/theme/styleboxes/battle_panel.tres" id="bp"]
+[ext_resource type="StyleBox" path="res://data/theme/styleboxes/battle_panel_hover.tres" id="bph"]
+[ext_resource type="StyleBox" path="res://data/theme/styleboxes/battle_panel_disabled.tres" id="bpd"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b2vw5"]
 bg_color = Color(1, 1, 1, 1)
@@ -96,10 +98,9 @@ layout_mode = 2
 mouse_filter = 2
 
 [node name="Passive" type="Panel" parent="TopRow" unique_id=1919149568]
-modulate = Color(1, 1, 1, 0.5019608)
 custom_minimum_size = Vector2(270, 70)
 layout_mode = 2
-theme_override_styles/panel = ExtResource("3_0s03y")
+theme_override_styles/panel = ExtResource("bp")
 
 [node name="RichTooltip" type="Node" parent="TopRow/Passive" unique_id=486653067]
 script = ExtResource("4_txve6")
@@ -107,13 +108,20 @@ metadata/_custom_type_script = "uid://m4vn3jl6sqd6"
 
 [node name="Mask" type="Panel" parent="TopRow/Passive" unique_id=2058892735]
 clip_children = 1
-custom_minimum_size = Vector2(70, 70)
+custom_minimum_size = Vector2(54, 54)
 layout_mode = 1
-anchors_preset = 9
-anchor_bottom = 1.0
+anchors_preset = -1
+anchor_bottom = 0.0
 grow_vertical = 2
 mouse_filter = 1
 theme_override_styles/panel = SubResource("StyleBoxFlat_b2vw5")
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 62.0
+offset_bottom = 62.0
 
 [node name="Icon" type="TextureRect" parent="TopRow/Passive/Mask" unique_id=1904166486]
 layout_mode = 1
@@ -131,40 +139,45 @@ expand_mode = 1
 
 [node name="Header" type="Label" parent="TopRow/Passive" unique_id=1047704043]
 layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -130.0
+anchors_preset = -1
+anchor_left = 0.0
+anchor_right = 1.0
+offset_left = 74.0
 offset_top = 8.0
-offset_right = 130.0
-offset_bottom = 33.0
+offset_right = -6.0
+offset_bottom = 32.0
 grow_horizontal = 2
 theme_override_fonts/font = ExtResource("5_d4ff0")
 theme_override_font_sizes/font_size = 20
 text = "ROLE PASSIVE"
-horizontal_alignment = 2
+horizontal_alignment = 0
 vertical_alignment = 2
+anchor_top = 0.0
+anchor_bottom = 0.0
+theme_override_colors/font_color = Color(0.62, 0.68, 0.75, 1)
 
 [node name="Title" type="Label" parent="TopRow/Passive" unique_id=59057054]
 layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
+anchors_preset = -1
+anchor_left = 0.0
+anchor_top = 0.0
 anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -301.0
-offset_top = -35.0
+anchor_bottom = 0.0
+offset_left = 74.0
+offset_top = 34.0
 offset_right = -6.0
-offset_bottom = -7.0
+offset_bottom = 62.0
 grow_horizontal = 0
 grow_vertical = 0
-theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_color = Color(0.94, 0.96, 0.98, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 20
+theme_override_constants/outline_size = 0
 theme_override_fonts/font = ExtResource("7_anymx")
 theme_override_font_sizes/font_size = 24
 text = "Passive Name"
-horizontal_alignment = 2
+horizontal_alignment = 0
+theme_override_constants/shadow_outline_size = 0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
 
 [node name="Spacer" type="Control" parent="TopRow"]
 layout_mode = 2
@@ -172,10 +185,9 @@ size_flags_horizontal = 3
 mouse_filter = 2
 
 [node name="ShiftAction" type="Panel" parent="TopRow" unique_id=304502294]
-modulate = Color(1, 1, 1, 0.5019608)
 custom_minimum_size = Vector2(270, 70)
 layout_mode = 2
-theme_override_styles/panel = ExtResource("3_0s03y")
+theme_override_styles/panel = ExtResource("bp")
 
 [node name="RichTooltip" type="Node" parent="TopRow/ShiftAction" unique_id=225204043]
 script = ExtResource("4_txve6")
@@ -183,16 +195,21 @@ metadata/_custom_type_script = "uid://m4vn3jl6sqd6"
 
 [node name="Mask" type="Panel" parent="TopRow/ShiftAction" unique_id=1831892448]
 clip_children = 1
-custom_minimum_size = Vector2(70, 70)
+custom_minimum_size = Vector2(54, 54)
 layout_mode = 1
-anchors_preset = 11
+anchors_preset = -1
 anchor_left = 1.0
 anchor_right = 1.0
-anchor_bottom = 1.0
+anchor_bottom = 0.0
 grow_horizontal = 0
 grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_g6dho")
+anchor_top = 0.0
+offset_left = -62.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = 62.0
 
 [node name="Icon" type="TextureRect" parent="TopRow/ShiftAction/Mask" unique_id=1647770765]
 layout_mode = 1
@@ -211,38 +228,45 @@ expand_mode = 1
 
 [node name="Header" type="Label" parent="TopRow/ShiftAction" unique_id=990548722]
 layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -130.0
+anchors_preset = -1
+anchor_left = 0.0
+anchor_right = 1.0
+offset_left = 6.0
 offset_top = 8.0
-offset_right = 130.0
-offset_bottom = 33.0
+offset_right = -74.0
+offset_bottom = 32.0
 grow_horizontal = 2
 theme_override_fonts/font = ExtResource("5_d4ff0")
 theme_override_font_sizes/font_size = 20
 text = "SHIFT ACTION"
 vertical_alignment = 2
+anchor_top = 0.0
+anchor_bottom = 0.0
+theme_override_colors/font_color = Color(0.62, 0.68, 0.75, 1)
+horizontal_alignment = 2
 
 [node name="Title" type="Label" parent="TopRow/ShiftAction" unique_id=2016272775]
 layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -144.0
-offset_top = -38.0
-offset_right = 144.0
-offset_bottom = -10.0
+anchors_preset = -1
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 0.0
+offset_left = 6.0
+offset_top = 34.0
+offset_right = -74.0
+offset_bottom = 62.0
 grow_horizontal = 2
 grow_vertical = 0
-theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_color = Color(0.94, 0.96, 0.98, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 20
+theme_override_constants/outline_size = 0
 theme_override_fonts/font = ExtResource("7_anymx")
 theme_override_font_sizes/font_size = 24
 text = "Shift Action"
+theme_override_constants/shadow_outline_size = 0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+horizontal_alignment = 2
 
 [node name="RichTooltip" type="Node" parent="BottomRow/LeftShift" unique_id=1328277823]
 script = ExtResource("4_txve6")
@@ -257,16 +281,27 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 1
 theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = ExtResource("bp")
+theme_override_styles/hover = ExtResource("bph")
+theme_override_styles/pressed = ExtResource("bph")
+theme_override_styles/disabled = ExtResource("bpd")
 
 [node name="Mask" type="Panel" parent="BottomRow/LeftShift" unique_id=214748466]
 clip_children = 1
-custom_minimum_size = Vector2(70, 70)
+custom_minimum_size = Vector2(54, 54)
 layout_mode = 1
-anchors_preset = 9
-anchor_bottom = 1.0
+anchors_preset = -1
+anchor_bottom = 0.0
 grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_b2vw5")
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 62.0
+offset_bottom = 62.0
 
 [node name="Icon" type="TextureRect" parent="BottomRow/LeftShift/Mask" unique_id=1055667494]
 layout_mode = 1
@@ -286,45 +321,48 @@ flip_h = true
 
 [node name="Title" type="Label" parent="BottomRow/LeftShift" unique_id=627758328]
 layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
+anchors_preset = -1
+anchor_left = 0.0
+anchor_top = 0.0
 anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -305.0
-offset_top = -36.0
-offset_right = -10.0
-offset_bottom = -8.0
+anchor_bottom = 0.0
+offset_left = 74.0
+offset_top = 34.0
+offset_right = -6.0
+offset_bottom = 62.0
 grow_horizontal = 0
 grow_vertical = 0
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.78431374)
+theme_override_colors/font_color = Color(0.94, 0.96, 0.98, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/shadow_offset_x = 0
 theme_override_constants/shadow_offset_y = 0
-theme_override_constants/outline_size = 2
-theme_override_constants/shadow_outline_size = 20
+theme_override_constants/outline_size = 0
+theme_override_constants/shadow_outline_size = 0
 theme_override_fonts/font = ExtResource("7_anymx")
 theme_override_font_sizes/font_size = 24
 text = "Role Name"
-horizontal_alignment = 2
+horizontal_alignment = 0
 
 [node name="Header" type="Label" parent="BottomRow/LeftShift" unique_id=924545736]
 layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
+anchors_preset = -1
+anchor_left = 0.0
 anchor_right = 1.0
-offset_left = -282.0
-offset_top = 11.0
-offset_right = -22.0
-offset_bottom = 37.0
+offset_left = 74.0
+offset_top = 8.0
+offset_right = -6.0
+offset_bottom = 32.0
 grow_horizontal = 0
 theme_override_fonts/font = ExtResource("5_d4ff0")
 theme_override_font_sizes/font_size = 20
 text = "Shift Role"
-horizontal_alignment = 2
+horizontal_alignment = 0
 vertical_alignment = 2
 uppercase = true
+anchor_top = 0.0
+anchor_bottom = 0.0
+theme_override_colors/font_color = Color(0.62, 0.68, 0.75, 1)
 
 [node name="DynamicGlyph" type="TextureButton" parent="BottomRow/LeftShift" unique_id=408117481]
 layout_mode = 1
@@ -360,19 +398,28 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 1
 theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = ExtResource("bp")
+theme_override_styles/hover = ExtResource("bph")
+theme_override_styles/pressed = ExtResource("bph")
+theme_override_styles/disabled = ExtResource("bpd")
 
 [node name="Mask" type="Panel" parent="BottomRow/RightShift" unique_id=908224885]
 clip_children = 1
-custom_minimum_size = Vector2(70, 70)
+custom_minimum_size = Vector2(54, 54)
 layout_mode = 1
-anchors_preset = 11
+anchors_preset = -1
 anchor_left = 1.0
 anchor_right = 1.0
-anchor_bottom = 1.0
+anchor_bottom = 0.0
 grow_horizontal = 0
 grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_b2vw5")
+anchor_top = 0.0
+offset_left = -62.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = 62.0
 
 [node name="Icon" type="TextureRect" parent="BottomRow/RightShift/Mask" unique_id=1768223506]
 layout_mode = 1
@@ -391,40 +438,47 @@ expand_mode = 1
 
 [node name="Title" type="Label" parent="BottomRow/RightShift" unique_id=382667317]
 layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 8.0
-offset_top = -38.0
-offset_right = 223.0
-offset_bottom = -10.0
+anchors_preset = -1
+anchor_top = 0.0
+anchor_bottom = 0.0
+offset_left = 6.0
+offset_top = 34.0
+offset_right = -74.0
+offset_bottom = 62.0
 grow_vertical = 0
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.78431374)
+theme_override_colors/font_color = Color(0.94, 0.96, 0.98, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/shadow_offset_x = 0
 theme_override_constants/shadow_offset_y = 0
-theme_override_constants/outline_size = 2
-theme_override_constants/shadow_outline_size = 20
+theme_override_constants/outline_size = 0
+theme_override_constants/shadow_outline_size = 0
 theme_override_fonts/font = ExtResource("7_anymx")
 theme_override_font_sizes/font_size = 24
 text = "Role Name"
+anchor_left = 0.0
+anchor_right = 1.0
+horizontal_alignment = 2
 
 [node name="Header" type="Label" parent="BottomRow/RightShift" unique_id=207538550]
 layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
+anchors_preset = -1
+anchor_left = 0.0
 anchor_right = 1.0
-offset_left = -199.0
+offset_left = 6.0
 offset_top = 8.0
-offset_right = 7.0
-offset_bottom = 34.0
+offset_right = -74.0
+offset_bottom = 32.0
 grow_horizontal = 0
 theme_override_fonts/font = ExtResource("5_d4ff0")
 theme_override_font_sizes/font_size = 20
 text = "Shift Role"
 vertical_alignment = 2
 uppercase = true
+anchor_top = 0.0
+anchor_bottom = 0.0
+theme_override_colors/font_color = Color(0.62, 0.68, 0.75, 1)
+horizontal_alignment = 2
 
 [node name="DynamicGlyph" type="TextureButton" parent="BottomRow/RightShift" unique_id=1763393243]
 layout_mode = 1
