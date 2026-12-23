@@ -281,7 +281,7 @@ func update_health_bar():
 func update_guard_bar(animate: bool = true):
 	var current_guard := _require_combatant().current_guard
 	guard_value.text = str(current_guard)
-	guard_value.position.x = (current_guard -1) * 38
+	guard_value.position.x = _guard_value_x(current_guard)
 	guard_label.visible = current_guard > 0
 	var pips = guard_bar.get_children()
 
@@ -299,6 +299,10 @@ func update_guard_bar(animate: bool = true):
 				await _animate_pip_loss(pip_node)
 			else:
 				pip_node.hide()
+
+
+func _guard_value_x(guard: int) -> float:
+	return (guard - 1) * 38.0
 
 
 func show_action(action_name: String):

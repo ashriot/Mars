@@ -135,8 +135,8 @@ func update_action_bar(hero: HeroCombatant, shifted: bool = false):
 	if current_role.passive:
 		$TopRow/Passive/Title.text = current_role.passive.action_name
 		$TopRow/Passive/Mask/Icon.texture = current_role.passive.icon
-		passive_panel.modulate = current_role.color
-		passive_panel.modulate.a = 0.75
+		$TopRow/Passive/Mask/Icon.modulate = current_role.color
+		passive_panel.modulate = Color.WHITE
 		$TopRow/Passive/RichTooltip.bbcode_text = current_role.passive.get_rich_description(hero)
 		passive_panel.show()
 	else:
@@ -145,8 +145,8 @@ func update_action_bar(hero: HeroCombatant, shifted: bool = false):
 	if current_role.shift_action:
 		$TopRow/ShiftAction/Title.text = current_role.shift_action.action_name
 		$TopRow/ShiftAction/Mask/Icon.texture = current_role.shift_action.icon
-		shift_action_panel.modulate = current_role.color
-		shift_action_panel.modulate.a = 0.75
+		$TopRow/ShiftAction/Mask/Icon.modulate = current_role.color
+		shift_action_panel.modulate = Color.WHITE
 		$TopRow/ShiftAction/RichTooltip.bbcode_text = current_role.shift_action.get_rich_description(hero)
 		shift_action_panel.show()
 		var pending = ! hero.get_current_role().shift_action.auto_target
@@ -168,7 +168,7 @@ func update_action_bar(hero: HeroCombatant, shifted: bool = false):
 		$BottomRow/LeftShift/Title.text = prev_role.role_name
 		left_shift_button.disabled = prev_role == current_role or next_role == prev_role or left_shift_button.disabled
 		$BottomRow/LeftShift/RichTooltip.bbcode_text = prev_role.description
-		left_shift_ui.modulate = prev_role.color
+		$BottomRow/LeftShift/Mask/Icon.modulate = prev_role.color
 		$BottomRow/LeftShift/Mask/Icon.texture = prev_role.icon
 		left_shift_button.disabled = active_hero.shifted_this_turn
 
@@ -176,7 +176,7 @@ func update_action_bar(hero: HeroCombatant, shifted: bool = false):
 		$BottomRow/RightShift/Title.text = next_role.role_name
 		right_shift_button.disabled = next_role == current_role or next_role == prev_role or right_shift_button.disabled
 		$BottomRow/RightShift/RichTooltip.bbcode_text = next_role.description
-		right_shift_ui.modulate = next_role.color
+		$BottomRow/RightShift/Mask/Icon.modulate = next_role.color
 		$BottomRow/RightShift/Mask/Icon.texture = next_role.icon
 		right_shift_button.disabled = active_hero.shifted_this_turn
 	availability_changed.emit()
@@ -302,7 +302,7 @@ func stop_flashing_panel():
 		flashing_tween.kill()
 		flashing_tween = null
 
-	shift_action_panel.modulate.a = 0.5
+	shift_action_panel.modulate.a = 1.0
 
 func _on_state_changed(state: BattleManager.State):
 	buttons_disabled = state in [BattleManager.State.FORCED_TARGET]

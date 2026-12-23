@@ -14,16 +14,20 @@ signal hero_clicked(hero_card)
 @onready var role_icon: TextureRect = $Panel/RoleIcon
 
 
+const PALETTE: UIPalette = preload("res://data/theme/ui_palette.tres")
+const ROLE_EDGE_WIDTH := 6
+
+var _panel_style: StyleBoxFlat
+
+
 func _ready() -> void:
-	var base_style := panel.get_theme_stylebox(&"panel") as StyleBoxFlat
-	if base_style == null:
-		return
-	var borderless_style := base_style.duplicate() as StyleBoxFlat
-	borderless_style.border_width_left = 0
-	borderless_style.border_width_top = 0
-	borderless_style.border_width_right = 0
-	borderless_style.border_width_bottom = 0
-	panel.add_theme_stylebox_override(&"panel", borderless_style)
+	_panel_style = StyleBoxFlat.new()
+	_panel_style.bg_color = PALETTE.panel
+	_panel_style.border_width_left = ROLE_EDGE_WIDTH
+	_panel_style.border_color = PALETTE.stroke_hi
+	_panel_style.set_corner_radius_all(10)
+	panel.add_theme_stylebox_override(&"panel", _panel_style)
+	HealthFeedbackPalette.bind_alarm(hp_bar_actual)
 
 
 func setup_from_combatant(model: HeroCombatant) -> void:
@@ -124,11 +128,15 @@ func _on_gui_input(event: InputEvent):
 
 func recolor():
 	var color = (combatant as HeroCombatant).get_current_role().color
-	panel.self_modulate = color
-	#$Panel/HP/HeartIcon.self_modulate = color
-	#name_label.self_modulate = color
-	role_label.self_modulate = color
+	# Role lives in the icon and a thin edge; the card itself stays neutral.
+	panel.self_modulate = Color.WHITE
+	if _panel_style != null:
+		_panel_style.border_color = color
 	role_icon.self_modulate = color
-	focus_bar.modulate = color
-	guard_bar.modulate = color
+	focus_bar.modulate = PALETTE.ink
+	guard_bar.modulate = PALETTE.guard
 	highlight_panel.modulate = Color.WHITE
+
+
+func _guard_value_x(_guard: int) -> float:
+	return 0.0

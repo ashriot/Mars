@@ -33,9 +33,11 @@ const POPUP_VERTICAL_STEP := 30.0
 @onready var hp_bar_feedback: ProgressBar = %HPFeedback
 @onready var hp_bar_actual: ProgressBar = %HPActual
 @onready var hp_value: Label = %HPValue
+@onready var queue_tag: Label = %QueueTag
 @onready var conditions_row: HBoxContainer = %ConditionsRow
 
 var combatant: EnemyCombatant
+var _tag_style: StyleBoxFlat
 var target_state := CombatantPresentation.TargetState.NORMAL
 var _hovered := false
 var _has_projected_head := false
@@ -53,6 +55,9 @@ var _popup_stack_offset := 0
 
 
 func _ready() -> void:
+	HealthFeedbackPalette.bind_alarm(hp_bar_actual)
+	_tag_style = queue_tag.get_theme_stylebox(&"normal").duplicate() as StyleBoxFlat
+	queue_tag.add_theme_stylebox_override(&"normal", _tag_style)
 	target_region.mouse_entered.connect(_on_target_mouse_entered)
 	target_region.mouse_exited.connect(_on_target_mouse_exited)
 	target_region.gui_input.connect(_on_target_gui_input)
@@ -107,13 +112,15 @@ func complete_presentation_owned_defeat_fade() -> void:
 
 func set_target_state(state: CombatantPresentation.TargetState) -> void:
 	target_state = state
+	# Only the tag marks targeting; tinting the plate would corrupt HP alarms.
+	var color := CTBGauge.ENEMY_COLOR
 	match state:
-		CombatantPresentation.TargetState.NORMAL:
-			compact_stack.modulate = Color.WHITE
 		CombatantPresentation.TargetState.AVAILABLE:
-			compact_stack.modulate = Color(0.65, 1.0, 1.0)
+			color = EnemyDronePresentation.OUTLINE_AVAILABLE_COLOR
 		CombatantPresentation.TargetState.SELECTED:
-			compact_stack.modulate = Color(1.0, 0.79, 0.29)
+			color = EnemyDronePresentation.OUTLINE_SELECTED_COLOR
+	queue_tag.add_theme_color_override(&"font_color", color)
+	_tag_style.border_color = color
 
 
 func set_details_visible(value: bool) -> void:
@@ -294,6 +301,8 @@ func _disconnect_combatant() -> void:
 
 func _render_full_state() -> void:
 	name_label.text = combatant.actor_name
+	# The same tag the turn-order rail shows, so the two can be matched.
+	queue_tag.text = ActorQueue.enemy_abbreviation(combatant.actor_name)
 	kinetic_value.text = "KIN%d%%" % combatant.current_stats.kinetic_defense
 	energy_value.text = "NRG%d%%" % combatant.current_stats.energy_defense
 	_render_hp(true)

@@ -152,6 +152,18 @@ func test_missing_model_falls_back_to_a_recognisable_drone() -> void:
 		assert_not_null(material.next_pass, "%s must join the target outline" % part.name)
 
 
+func test_targeting_never_recolours_the_health_alarm() -> void:
+	var fixture := _bound_drone(_world(), _enemy())
+	var hud: EnemyWorldHUD = fixture.presentation.hud
+	for state: CombatantPresentation.TargetState in [
+		CombatantPresentation.TargetState.AVAILABLE,
+		CombatantPresentation.TargetState.SELECTED,
+		CombatantPresentation.TargetState.NORMAL,
+	]:
+		fixture.presentation.set_target_presentation(state)
+		assert_eq(hud.compact_stack.modulate, Color.WHITE)
+
+
 func test_binding_loops_idle_without_changing_transient_animation_loop_modes() -> void:
 	var fixture := _bound_animated_drone(_world(), _enemy())
 	var player: AnimationPlayer = fixture.presentation.animation_player

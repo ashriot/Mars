@@ -122,7 +122,10 @@ func _assert_projection_at_yaw(
 			],
 		)
 		assert_eq(presentation.hud.hp_region.size, Vector2(220.0, 32.0))
-		assert_eq(presentation.hud.get_node("%HPValue").size, Vector2(220.0, 32.0))
+		assert_eq(
+			presentation.hud.get_node("%HPValue").get_rect(),
+			presentation.hud.hp_bar_actual.get_rect(),
+		)
 		assert_true(safe_rect.encloses(presentation.hud.get_reserved_layout_rect(compact_rect)))
 		assert_true(
 			safe_rect.encloses(compact_rect),
