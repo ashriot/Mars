@@ -1,0 +1,174 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://src/story/story_scene.gd" id="1_scene"]
+[ext_resource type="Shader" path="res://src/map/blur.gdshader" id="2_blur"]
+[ext_resource type="StyleBox" path="res://data/theme/styleboxes/battle_panel.tres" id="3_panel"]
+[ext_resource type="FontVariation" path="res://data/theme/fonts/oxanium_bold.tres" id="4_bold"]
+[ext_resource type="Script" path="res://src/battle/dynamic_glyph.gd" id="5_glyph"]
+
+[sub_resource type="ShaderMaterial" id="Material_blur"]
+resource_local_to_scene = true
+shader = ExtResource("2_blur")
+shader_parameter/blur_amount = 0.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_skip"]
+bg_color = Color(0.62, 0.68, 0.75, 1)
+
+[node name="StoryScene" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_scene")
+
+[node name="Base" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Background" type="TextureRect" parent="."]
+unique_name_in_owner = true
+material = SubResource("Material_blur")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Blackout" type="ColorRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Portraits" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 130.0
+mouse_filter = 2
+
+[node name="TextPanel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 160.0
+offset_top = -290.0
+offset_right = -160.0
+offset_bottom = -50.0
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("3_panel")
+
+[node name="Margin" type="MarginContainer" parent="TextPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 80
+theme_override_constants/margin_bottom = 20
+
+[node name="Lines" type="VBoxContainer" parent="TextPanel/Margin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="SpeakerName" type="Label" parent="TextPanel/Margin/Lines"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 34
+
+[node name="Body" type="RichTextLabel" parent="TextPanel/Margin/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 36
+theme_override_font_sizes/italics_font_size = 36
+bbcode_enabled = true
+scroll_active = false
+
+[node name="AdvanceGlyph" type="TextureButton" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -218.0
+offset_top = -108.0
+offset_right = -178.0
+offset_bottom = -68.0
+focus_mode = 0
+mouse_filter = 2
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("5_glyph")
+action = &"confirm"
+
+[node name="Skip" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -260.0
+offset_top = 32.0
+offset_right = -40.0
+offset_bottom = 72.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_constants/separation = 12
+alignment = 2
+
+[node name="Label" type="Label" parent="Skip"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.68, 0.75, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 24
+text = "Hold to skip"
+
+[node name="SkipGlyph" type="TextureButton" parent="Skip"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+mouse_filter = 2
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("5_glyph")
+action = &"cancel"
+
+[node name="SkipBar" type="ProgressBar" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -260.0
+offset_top = 78.0
+offset_right = -40.0
+offset_bottom = 82.0
+mouse_filter = 2
+theme_override_styles/fill = SubResource("StyleBoxFlat_skip")
+max_value = 1.0
+step = 0.0
+show_percentage = false

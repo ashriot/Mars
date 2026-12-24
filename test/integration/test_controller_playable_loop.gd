@@ -277,6 +277,11 @@ func test_controller_events_route_the_complete_playable_loop() -> void:
 	_assert_focus(router.current_instance.start_button)
 	await _send(&"confirm")
 	await get_tree().process_frame
+	var opening := router.current_instance as StoryScene
+	assert_not_null(opening, "New Game opens on the story before the hub")
+	await _send(&"confirm") # finish the line
+	await _send(&"confirm") # leave the scene
+	await get_tree().process_frame
 	assert_true(router.current_instance is Hub)
 	_assert_fresh_starting_kits()
 	var hub := router.current_instance as Hub
@@ -423,6 +428,9 @@ func test_controller_events_route_the_complete_playable_loop() -> void:
 func _router() -> LoopRouter:
 	var router := LoopRouter.new()
 	router.title_scene = TITLE
+	router.story_scene = preload("res://src/story/story_scene.tscn")
+	router.opening_story = StoryScript.new()
+	router.opening_story.text = "ASHER: Hello."
 	router.hub_scene = HUB
 	var world := Node2D.new()
 	world.name = "WorldLayer"

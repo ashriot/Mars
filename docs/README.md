@@ -15,6 +15,7 @@ Use this page as the index for project knowledge that is more detailed or more l
 
 ## Design and Engineering
 
+- [Writing story scenes](story-scenes.md) — Plain-text cutscene format, cast silhouettes, and how to swap in final portraits and backgrounds.
 - [Coordinate spaces and positioning](coordinate-spaces.md) — Authoritative world, viewport, UI, cursor, reticle, and camera conversion rules.
 - [Refactor notes](refactor.md) — Research and candidates for the later refactor phase.
 - [Steam Deck responsive UI](superpowers/specs/2026-07-15-steam-deck-responsive-ui-design.md) — Project-wide native `1280x800` handheld and `1920x1080` desktop resolution design.

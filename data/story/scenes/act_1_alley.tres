@@ -1,0 +1,56 @@
+[gd_resource type="Resource" script_class="StoryScript" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/story/story_script.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+music = "map_1"
+text = "# ACT I, CHAPTER 1: THE ALLEYWAY (opening)
+@black
+(Water, dripping. Somewhere close.)
+(Cold ground. A light that will not stop buzzing.)
+
+@wake street
+@show asher left
+ASHER: ...Ow.
+ASHER: Okay. Start easy. How did I get here?
+(Nothing comes.)
+ASHER: Easier than that, then. Where do I live?
+(Nothing.)
+ASHER: ...What's my name?
+
+@name echo ???
+@sfx press
+@show echo right
+ECHO: Hey! Hey, stay down. Are you hurt?
+ECHO: ...Asher?
+ASHER: Is that me?
+ECHO: What?
+ASHER: The name. Is it mine? I can't... there's nothing there.
+ECHO: You don't remember your own name?
+ASHER: I don't remember lying down.
+ECHO: Okay. Okay, that's... yeah. Asher. Let's go with that.
+ASHER: Asher. Huh.
+ASHER: I was hoping it would ring a bell.
+ECHO: Give it time. You've got a lump on your head the size of my fist.
+ASHER: And you are?
+@name echo Echo
+ECHO: Echo. Can you stand?
+
+@sfx radiate
+@shake
+(Something whirs overhead. A red light slides down the wall.)
+ECHO: Tell me you can stand.
+ASHER: What is that?
+ECHO: Security drone. They scan everyone down here after curfew. It's fine if you have papers.
+ECHO: Do you have papers?
+ASHER: I've had a name for about a minute.
+ECHO: Right. So we run.
+(She presses a pistol into his hand. His fingers close around it like they know how.)
+ASHER: Why are you helping me?
+ECHO: Ask me when nobody's shooting at us.
+ASHER: Nobody is shooting at us.
+@sfx pistol
+@shake
+ECHO: Go!
+"
