@@ -12,7 +12,7 @@ ASHER: ...Ow.
 (Narration goes in brackets.)
 @name echo ???
 @show echo right
-ECHO: ...Asher?
+ECHO: Can you stand?
 ```
 
 | Command | What it does |
