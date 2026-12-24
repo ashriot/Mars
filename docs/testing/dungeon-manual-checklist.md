@@ -26,6 +26,12 @@ These items are intentionally unchecked until performed interactively with a con
 - [ ] Open a terminal and inspect the header, every protocol row, glyph, footer, typing state, and extraction confirmation. Execute representative Security, Medical, Finance, and Scan flows; cancel nested overlays; scroll any overflow; and verify focus/input stays trapped in the top modal while all content remains within `1280x800`.
 - [ ] Complete each available dungeon outcome: extraction, Exit completion, boss victory, and party defeat. Verify exactly one responsive end screen appears, totals and Continue focus are readable and in bounds, confirmation settles rewards once, and the transition back to the hub covers the full viewport.
 
+### Alert and hunters
+
+- [ ] Let Alert reach 100% and move onto an empty tile. Verify the hunter warning shows, an elite battle starts, and winning returns to the map at 50% Alert with movement unlocked.
+- [ ] Repeat onto a terminal and confirm it opens after the fight; repeat onto the Exit and confirm no ambush blocks the escape.
+- [ ] Judge whether the hunter fight is threatening but winnable for a fresh party. Base Alert per move is now +3% on a 13x9 map; older entries below that cite +2% describe the previous 20x15 map.
+
 ### Short `1920x1080` controller regression
 
 - [ ] At a physical `1920x1080` window, enter a dungeon, traverse one node, pan/zoom/recenter, and scan a distant hex. Verify the desktop HUD composition, background/camera coverage, reticle/cursor coordinates, and focus remain intact.

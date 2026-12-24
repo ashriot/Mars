@@ -9,6 +9,7 @@ enum NodeState { HIDDEN, REVEALED, COMPLETED }
 
 @onready var hex_sprite = $HexSprite
 @onready var icon_sprite = $HexSprite/IconSprite
+@onready var outline = $Outline
 @onready var unaware_highlight = $Unaware
 
 @export_group("Event Icons")
@@ -24,6 +25,13 @@ enum NodeState { HIDDEN, REVEALED, COMPLETED }
 @export var icon_terminal: Texture2D
 @export var icon_exit: Texture2D
 
+const FOG_ALPHA := 0.9
+## Empty floor is a see-through cell so only tiles worth visiting are solid.
+const EMPTY_FILL := Color(0.02, 0.04, 0.08, 0.3)
+const EMPTY_OUTLINE := Color(0.62, 0.78, 0.95, 0.5)
+const VISITED_FILL := Color(0.02, 0.04, 0.08, 0.6)
+const VISITED_OUTLINE := Color(0.62, 0.78, 0.95, 0.2)
+
 # --- State ---
 var type: NodeType = NodeType.UNKNOWN
 var state: NodeState = NodeState.HIDDEN
@@ -35,16 +43,12 @@ var navigation_eligible: bool = true
 var has_been_visited: bool = false:
 	set(value):
 		has_been_visited = value
-		if value:
-			hex_sprite.modulate = Color.DIM_GRAY
+		_refresh_surface()
 
 func _ready():
 	if not hex_sprite:
 		push_error("hex_sprite missing!")
-	if has_been_visited:
-		hex_sprite.modulate = Color.DIM_GRAY
-	else:
-		hex_sprite.modulate = Color.WHITE
+	_refresh_surface()
 	unaware_highlight.hide()
 	mouse_entered.connect(_on_mouse_entered)
 	mouse_exited.connect(_on_mouse_exited)
@@ -71,23 +75,28 @@ func _input_event(_viewport, event, _shape_idx):
 
 func set_state(new_state: NodeState):
 	state = new_state
-
+	icon_sprite.visible = state != NodeState.HIDDEN
 	match state:
-		NodeState.HIDDEN:
-			hex_sprite.self_modulate = Color.BLACK
-			if icon_sprite: icon_sprite.visible = false
-			hex_sprite.modulate.a = 0.75
-
 		NodeState.REVEALED:
-			if icon_sprite: icon_sprite.visible = true
 			unaware_highlight.visible = not is_aware
-			_set_type_color()
-			hex_sprite.modulate.a = 1.0
-
 		NodeState.COMPLETED:
-			if icon_sprite: icon_sprite.visible = true
-			_set_type_color()
 			icon_sprite.modulate.a = 0.25
+	_refresh_surface()
+
+
+func _refresh_surface() -> void:
+	outline.hide()
+	hex_sprite.modulate = Color.WHITE
+	if state == NodeState.HIDDEN:
+		hex_sprite.self_modulate = Color(Color.BLACK, FOG_ALPHA)
+	elif type == NodeType.UNKNOWN:
+		hex_sprite.self_modulate = VISITED_FILL if has_been_visited else EMPTY_FILL
+		outline.self_modulate = VISITED_OUTLINE if has_been_visited else EMPTY_OUTLINE
+		outline.show()
+	else:
+		_set_type_color()
+		if has_been_visited:
+			hex_sprite.modulate = Color.DIM_GRAY
 
 func _set_type_color():
 	match type:
@@ -102,7 +111,6 @@ func _set_type_color():
 		NodeType.EVENT: hex_sprite.self_modulate = Color.GOLDENROD
 		NodeType.TERMINAL: hex_sprite.self_modulate = Color("e06d2b")
 		NodeType.EXIT: hex_sprite.self_modulate = Color.MAGENTA
-		NodeType.UNKNOWN: hex_sprite.self_modulate = Color.DIM_GRAY
 
 func _get_my_texture() -> Texture2D:
 	match type:

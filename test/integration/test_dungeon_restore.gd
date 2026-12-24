@@ -352,6 +352,55 @@ func test_revealed_unvisited_move_adds_full_alert_and_requests_interaction() -> 
 	assert_signal_emit_count(dungeon_map, "interaction_requested", 1)
 
 
+func test_full_alert_sends_hunters_before_the_tile_resolves() -> void:
+	var setup := await _prepare_navigation_map()
+	var dungeon_map: DungeonMap = setup.map
+	var target: MapNode = setup.nodes[2]
+	target.type = MapNode.NodeType.TERMINAL
+	target.set_state(MapNode.NodeState.REVEALED)
+	dungeon_map.current_alert = DungeonMap.ALERT_MAX
+	watch_signals(dungeon_map)
+
+	dungeon_map._on_node_clicked(target)
+
+	assert_signal_emitted_with_parameters(dungeon_map, &"ambush_requested", [target])
+	assert_signal_not_emitted(dungeon_map, "interaction_requested")
+	dungeon_map.resolve_arrival(target)
+	assert_signal_emitted_with_parameters(dungeon_map, &"interaction_requested", [target])
+
+
+func test_hunters_spare_exits_and_never_stack_on_an_unfought_battle() -> void:
+	var setup := await _prepare_navigation_map()
+	var dungeon_map: DungeonMap = setup.map
+	var node: MapNode = setup.nodes[2]
+	node.set_state(MapNode.NodeState.REVEALED)
+	dungeon_map.current_alert = DungeonMap.ALERT_MAX
+	for type: MapNode.NodeType in [
+		MapNode.NodeType.ENTRANCE, MapNode.NodeType.EXIT, MapNode.NodeType.COMBAT,
+		MapNode.NodeType.ELITE, MapNode.NodeType.BOSS,
+	]:
+		node.type = type
+		assert_false(dungeon_map.is_ambush_due(node))
+	node.type = MapNode.NodeType.COMBAT
+	node.set_state(MapNode.NodeState.COMPLETED)
+	assert_true(dungeon_map.is_ambush_due(node), "a cleared fight is no longer cover")
+	dungeon_map.current_alert = DungeonMap.ALERT_MAX - 0.5
+	assert_false(dungeon_map.is_ambush_due(node))
+
+
+func test_empty_tiles_are_outlines_while_content_stays_solid() -> void:
+	var setup := await _prepare_navigation_map()
+	var node: MapNode = setup.nodes[2]
+	node.type = MapNode.NodeType.UNKNOWN
+	node.set_state(MapNode.NodeState.REVEALED)
+	assert_true(node.outline.visible)
+	assert_lt(node.hex_sprite.self_modulate.a, 0.5)
+	node.type = MapNode.NodeType.TERMINAL
+	node.set_state(MapNode.NodeState.REVEALED)
+	assert_false(node.outline.visible)
+	assert_eq(node.hex_sprite.self_modulate.a, 1.0)
+
+
 func test_scan_starts_on_party_with_single_reticle() -> void:
 	var setup := await _prepare_navigation_map()
 	var dungeon_map: DungeonMap = setup.map

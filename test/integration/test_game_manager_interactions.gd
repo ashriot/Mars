@@ -16,6 +16,27 @@ class BattleDungeonMap extends FakeDungeonMap:
 		refresh_count += 1
 
 
+class AmbushDungeonMap extends BattleDungeonMap:
+	var alert_changes: Array[float] = []
+	var resolved: Array[MapNode] = []
+
+	func modify_alert(amount: float) -> void:
+		alert_changes.append(amount)
+
+	func resolve_arrival(node: MapNode) -> void:
+		resolved.append(node)
+
+
+class AmbushManager extends EndingManagerDouble:
+	var started: Encounter
+
+	func _start_encounter(encounter: Encounter) -> void:
+		started = encounter
+
+	func _announce_ambush(_node: MapNode) -> void:
+		pass
+
+
 class ScanTransitionDungeonMap extends FakeDungeonMap:
 	var overlay_to_check: Node
 	var overlay_children_when_targeting_started := -1
@@ -850,3 +871,46 @@ func _floating_text_scene() -> PackedScene:
 	assert_eq(scene.pack(floating_text), OK)
 	floating_text.free()
 	return scene
+
+
+func test_ambush_is_an_elite_fight_then_lowers_alert_and_resumes_the_tile() -> void:
+	var manager := _ambush_manager()
+	var dungeon_map := manager.dungeon_map as AmbushDungeonMap
+	var node := _node(MapNode.NodeType.TERMINAL)
+	var saved_profile := RunManager.dungeon_profile
+	RunManager.dungeon_profile = load("res://data/enemies/dungeon_profiles/level_one.tres")
+
+	manager._on_map_ambush_requested(node)
+	RunManager.dungeon_profile = saved_profile
+	assert_true(manager.started.is_elite)
+	assert_eq(dungeon_map.current_map_state, DungeonMap.MapState.LOCKED)
+
+	manager.end_encounter(true)
+	assert_eq(dungeon_map.alert_changes, [-DungeonMap.AMBUSH_ALERT_RELIEF] as Array[float])
+	assert_eq(dungeon_map.resolved, [node] as Array[MapNode])
+	assert_eq(manager.completed_count, 0, "the tile itself has not been completed yet")
+	assert_null(manager._ambush_node)
+	node.free()
+	manager.free()
+
+
+func test_losing_an_ambush_ends_the_run() -> void:
+	var manager := _ambush_manager()
+	var node := _node(MapNode.NodeType.UNKNOWN)
+	manager._ambush_node = node
+
+	manager.end_encounter(false)
+
+	assert_eq(manager.presented_results, [RunManager.RunResult.DEFEAT])
+	assert_true((manager.dungeon_map as AmbushDungeonMap).resolved.is_empty())
+	node.free()
+	manager.free()
+
+
+func _ambush_manager() -> AmbushManager:
+	var manager := AmbushManager.new()
+	manager.dungeon_map = AmbushDungeonMap.new()
+	manager.overlay_layer = Node.new()
+	manager.add_child(manager.dungeon_map)
+	manager.add_child(manager.overlay_layer)
+	return manager
