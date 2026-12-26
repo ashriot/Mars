@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="StoryScript" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/story/story_script.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+music = "map_1"
+text = "# ACT I, CHAPTER 1: THE ALLEYWAY (opening)
+@black
+(Water, dripping. Somewhere close.)
+(Cold ground. A light that will not stop buzzing.)
+
+@name asher ???
+@name echo ???
+@wake street
+@show asher left
+ASHER: ...Ow.
+ASHER: Okay. Start easy. How did I get here?
+(Nothing comes.)
+ASHER: Easier than that, then. Where do I live?
+(Nothing.)
+
+@sfx radiate
+(Something whirs overhead. A red light slides down the wall, then along the ground, then stops on him.)
+@show echo right
+ECHO: Asher, move!
+@sfx pistol
+@shake
+(A hand hauls him behind a dumpster. The ground where he was lying is smoking.)
+@name asher Asher
+ASHER: What was that?
+ECHO: Security drone. They sweep down here after curfew. Are you hit?
+ASHER: No. My head's killing me, though.
+ECHO: Can you stand?
+ASHER: I think so. Who are you?
+@name echo Echo
+ECHO: Echo. We were on a job. You got hurt.
+ASHER: I don't remember a job. I don't remember anything.
+ECHO: Then we'll sort that out indoors. Do you have your papers on you?
+ASHER: I don't have a yesterday on me.
+ECHO: Right. So we run.
+(She presses a pistol into his hand.)
+ECHO: Stay close. If one of them gets near you, shoot it.
+ASHER: And if I miss?
+@sfx pistol
+@shake
+ECHO: Don't. Go!
+"

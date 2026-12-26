@@ -6,6 +6,8 @@ const SaveCodec = preload("res://src/map/dungeon_save_codec.gd")
 @export var hub_scene: PackedScene
 @export var game_scene: PackedScene
 @export var title_scene: PackedScene
+@export var story_scene: PackedScene
+@export var opening_story: StoryScript
 
 # --- REFERENCES ---
 @onready var world_layer = $WorldLayer
@@ -37,11 +39,21 @@ func load_title_screen():
 
 	# Connect signals
 	if current_instance.has_signal("new_game_requested"):
-		current_instance.new_game_requested.connect(load_hub)
+		current_instance.new_game_requested.connect(play_opening)
 	if current_instance.has_signal("continue_requested"):
 		current_instance.continue_requested.connect(_on_continue_requested)
 
 	_fade_in()
+
+func play_opening() -> void:
+	await _switch_scene(story_scene, _setup_opening)
+
+
+func _setup_opening() -> void:
+	var story := current_instance as StoryScene
+	story.finished.connect(load_hub, CONNECT_ONE_SHOT)
+	story.play(opening_story)
+
 
 func load_hub():
 	await _switch_scene(hub_scene, _setup_hub)
